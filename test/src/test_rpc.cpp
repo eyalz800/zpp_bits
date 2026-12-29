@@ -476,4 +476,12 @@ TEST(test_rpc, mismatching_signatures_causing_too_large_allocation)
 }
 #endif
 
+TEST(test_rpc, value_or_errc_not_default_constructible)
+{
+    static_assert(!std::is_default_constructible_v<zpp::bits::value_or_errc<int>>);
+    static_assert(!std::is_default_constructible_v<zpp::bits::value_or_errc<std::string>>);
+    static_assert(!std::is_default_constructible_v<zpp::bits::value_or_errc<void>>);
+    static_assert(!std::is_default_constructible_v<zpp::bits::value_or_errc<int &>>);
+}
+
 } // namespace test_rpc
