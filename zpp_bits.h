@@ -3762,7 +3762,7 @@ struct [[nodiscard]] value_or_errc
             std::add_pointer_t<std::remove_reference_t<Type>>,
             Type>>;
 
-    constexpr value_or_errc() = default;
+    constexpr value_or_errc() = delete;
 
     constexpr explicit value_or_errc(auto && value) :
         m_return_value(std::forward<decltype(value)>(value))
